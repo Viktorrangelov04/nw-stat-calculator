@@ -17,10 +17,8 @@ const DEFAULT_ACCOUNT = {
         bloodline: {
             dust: 0,
             boil: 0,
-            tenseigan: 0,
-            jogan: 0,
-            cloningEye: 0,
-            whiteEye: 0,
+            defBL: 0,
+            speedBL: 0,
             blaze: 0,
         },
         wingsRank: 1,

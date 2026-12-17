@@ -43,3 +43,61 @@ export const boilStats : BloodlineStats[] = [
     {level: 14 , stat1: 26, stat2: 26, statName: "AIR Aid"},
     {level: 15 , stat1: 27, stat2: 27, statName: "AIR Aid"},
 ]
+
+export const speedBLStats : BloodlineStats[] = [
+    {level: 0, stat1: 0, stat2: 0, statName: "Speed"},
+    {level: 1 , stat1: 10000, stat2: 10, statName: "Speed"},
+    {level: 2 , stat1: 20000, stat2: 13, statName: "Speed"},
+    {level: 3 , stat1: 30000, stat2: 16, statName: "Speed"},
+    {level: 4 , stat1: 40000, stat2: 19, statName: "Speed"},
+    {level: 5 , stat1: 50000, stat2: 22, statName: "Speed"},
+    {level: 6 , stat1: 60000, stat2: 25, statName: "Speed"},
+    {level: 7 , stat1: 70000, stat2: 28, statName: "Speed"},
+    {level: 8 , stat1: 80000, stat2: 31, statName: "Speed"},
+    {level: 9 , stat1: 90000, stat2: 34, statName: "Speed"},
+    {level: 10 , stat1: 100000, stat2: 38, statName: "Speed"},
+    {level: 11 , stat1: 120000, stat2: 43, statName: "Speed"},
+    {level: 12 , stat1: 150000, stat2: 50, statName: "Speed"},
+    {level: 13 , stat1: 165000, stat2: 52, statName: "Speed"},
+    {level: 14 , stat1: 180000, stat2: 54, statName: "Speed"},
+    {level: 15 , stat1: 200000, stat2: 56, statName: "Speed"},
+]
+
+export const defBLStats : BloodlineStats[] = [
+    {level: 0, stat1: 0, stat2: 0, statName: "def"},
+    {level: 1 , stat1: 100000, stat2: 50, statName: "def"},
+    {level: 2 , stat1: 130000, stat2: 70, statName: "def"},
+    {level: 3 , stat1: 160000, stat2: 90, statName: "def"},
+    {level: 4 , stat1: 190000, stat2: 110, statName: "def"},
+    {level: 5 , stat1: 220000, stat2: 130, statName: "def"},
+    {level: 6 , stat1: 250000, stat2: 150, statName: "def"},
+    {level: 7 , stat1: 280000, stat2: 170, statName: "def"},
+    {level: 8 , stat1: 310000, stat2: 190, statName: "def"},
+    {level: 9 , stat1: 350000, stat2: 210, statName: "def"},
+    {level: 10 , stat1: 400000, stat2: 230, statName: "def"},
+    {level: 11 , stat1: 450000, stat2: 250, statName: "def"},
+    {level: 12 , stat1: 500000, stat2: 270, statName: "def"},
+    {level: 13 , stat1: 550000, stat2: 275, statName: "def"},
+    {level: 14 , stat1: 600000, stat2: 280, statName: "def"},
+    {level: 15 , stat1: 650000, stat2: 285, statName: "def"},
+]
+
+export const blazeStats : BloodlineStats[] = [
+    {level: 0, stat1: 0, stat2: 0, statName: "HP"},
+    {level: 1 , stat1: 50000, stat2: 10, statName: "HP"},
+    {level: 2 , stat1: 100000, stat2: 11, statName: "HP"},
+    {level: 3 , stat1: 150000, stat2: 12, statName: "HP"},
+    {level: 4 , stat1: 200000, stat2: 13, statName: "HP"},
+    {level: 5 , stat1: 300000, stat2: 14, statName: "HP"},
+    {level: 6 , stat1: 400000, stat2: 16, statName: "HP"},
+    {level: 7 , stat1: 500000, stat2: 18, statName: "HP"},
+    {level: 8 , stat1: 600000, stat2: 20, statName: "HP"},
+    {level: 9 , stat1: 700000, stat2: 22, statName: "HP"},
+    {level: 10 , stat1: 800000, stat2: 24, statName: "HP"},
+    {level: 11 , stat1: 900000, stat2: 27, statName: "HP"},
+    {level: 12 , stat1: 1000000, stat2: 30, statName: "HP"},
+    {level: 13 , stat1: 1100000, stat2: 31, statName: "HP"},
+    {level: 14 , stat1: 1200000, stat2: 32, statName: "HP"},
+    {level: 15 , stat1: 1300000, stat2: 33, statName: "HP"},
+]
+
