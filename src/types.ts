@@ -1,7 +1,13 @@
+interface Arcanum{
+    transition: string;
+    position: string;
+    level: number;
+}
+
 export interface BaseLevels{
     chakraPractice: number;
     ninjaRank: string;
-    arcanum: number;
+    arcanum: Arcanum;
     wingsRank: number;
     wingsLevel: number;
     airTitle: number;
