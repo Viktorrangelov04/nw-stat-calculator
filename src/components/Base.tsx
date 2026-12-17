@@ -13,6 +13,7 @@ import { useMemo } from "react";
 import { Label } from "./ui/label";
 import { rankLevelStats } from "@/data/rankLevelStats";
 import { arcanumData } from "@/data/arcanumData-2";
+import { boilStats, dustStats } from "@/data/bloodlineStats";
 
 interface BaseProps {
     data: BaseLevels;
@@ -60,6 +61,14 @@ export default function Base({ data, setAccount }: BaseProps) {
     ];
     const positions = [...new Set(arcanumData.map((item) => item.position))];
     const levels = [...new Set(arcanumData.map((item) => item.level))];
+
+    const dustFind = dustStats.find(
+        (item) => item.level === Number(data.bloodline.dust)
+    );
+
+    const boilFind = boilStats.find(
+        (item) => item.level === Number(data.bloodline.boil)
+    );
 
     return (
         <div className="space-y-4">
@@ -213,6 +222,60 @@ export default function Base({ data, setAccount }: BaseProps) {
                     {arcanumValue.dr.toFixed()}% | AIR:{" "}
                     {arcanumValue.air.toFixed()}% | Punch, Aid:{" "}
                     {arcanumValue.punch.toFixed()}%{" "}
+                </span>
+            </div>
+
+            <div className="flex gap-2  items-center">
+                Dust
+                <Select
+                    value={String(data.bloodline.dust ?? "")}
+                    onValueChange={(v) =>
+                        updateField(["base", "bloodline", "dust"], Number(v))
+                    }
+                >
+                    <SelectTrigger>
+                        <SelectValue placeholder="Level" />
+                    </SelectTrigger>
+
+                    <SelectContent>
+                        {Array.from({ length: 16 }, (_, i) => i ).map(
+                            (level) => (
+                                <SelectItem key={level} value={String(level)}>
+                                    Lvl {level}
+                                </SelectItem>
+                            )
+                        )}
+                    </SelectContent>
+                </Select>
+                <span>
+                    {dustFind?.stat1}% {dustFind?.statName}
+                </span>
+            </div>
+
+            <div className="flex gap-2  items-center">
+                Boil
+                <Select
+                    value={String(data.bloodline.boil ?? "")}
+                    onValueChange={(v) =>
+                        updateField(["base", "bloodline", "boil"], Number(v))
+                    }
+                >
+                    <SelectTrigger>
+                        <SelectValue placeholder="Level" />
+                    </SelectTrigger>
+
+                    <SelectContent>
+                        {Array.from({ length: 16 }, (_, i) => i).map(
+                            (level) => (
+                                <SelectItem key={level} value={String(level)}>
+                                    Lvl {level}
+                                </SelectItem>
+                            )
+                        )}
+                    </SelectContent>
+                </Select>
+                <span>
+                    {boilFind?.stat1}% {boilFind?.statName}
                 </span>
             </div>
         </div>

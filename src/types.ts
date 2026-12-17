@@ -4,6 +4,16 @@ interface Arcanum{
     level: number;
 }
 
+interface Bloodlines{
+    dust: number;
+    boil: number;
+    tenseigan: number;
+    jogan: number;
+    cloningEye: number;
+    whiteEye: number;
+    blaze: number;
+}
+
 export interface BaseLevels{
     chakraPractice: number;
     ninjaRank: string;
@@ -14,6 +24,7 @@ export interface BaseLevels{
     drTitle: number;
     airSR: boolean;
     drSR: boolean;
+    bloodline: Bloodlines
 }
 
 export interface VgLevels{

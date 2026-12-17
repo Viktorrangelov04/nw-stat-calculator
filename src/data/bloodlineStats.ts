@@ -1,0 +1,45 @@
+type BloodlineStats = {
+    level: number,
+    stat1: number,
+    stat2: number,
+    statName: string,
+    statName2?: string,
+}
+
+export const dustStats : BloodlineStats[] = [
+    {level: 0 , stat1: 0, stat2: 0, statName: "DR Puch"},
+    {level: 1 , stat1: 10, stat2: 10, statName: "DR Puch"},
+    {level: 2 , stat1: 11, stat2: 11, statName: "DR Puch"},
+    {level: 3 , stat1: 12, stat2: 12, statName: "DR Puch"},
+    {level: 4 , stat1: 13, stat2: 13, statName: "DR Puch"},
+    {level: 5 , stat1: 14, stat2: 14, statName: "DR Puch"},
+    {level: 6 , stat1: 15.5, stat2: 15.5, statName: "DR Puch"},
+    {level: 7 , stat1: 17, stat2: 17, statName: "DR Puch"},
+    {level: 8 , stat1: 18.5, stat2: 18.5, statName: "DR Puch"},
+    {level: 9 , stat1: 20, stat2: 20, statName: "DR Puch"},
+    {level: 10 , stat1: 22, stat2: 22, statName: "DR Puch"},
+    {level: 11 , stat1: 24, stat2: 24, statName: "DR Puch"},
+    {level: 12 , stat1: 26, stat2: 26, statName: "DR Puch"},
+    {level: 13 , stat1: 26.5, stat2: 26.5, statName: "DR Puch"},
+    {level: 14 , stat1: 27, stat2: 27, statName: "DR Puch"},
+    {level: 15 , stat1: 28, stat2: 28, statName: "DR Puch"},
+]
+
+export const boilStats : BloodlineStats[] = [
+    {level: 0, stat1: 0, stat2: 0, statName: "AIR Aid"},
+    {level: 1 , stat1: 10, stat2: 10, statName: "AIR Aid"},
+    {level: 2 , stat1: 11, stat2: 11, statName: "AIR Aid"},
+    {level: 3 , stat1: 12, stat2: 12, statName: "AIR Aid"},
+    {level: 4 , stat1: 13, stat2: 13, statName: "AIR Aid"},
+    {level: 5 , stat1: 14, stat2: 14, statName: "AIR Aid"},
+    {level: 6 , stat1: 15, stat2: 15, statName: "AIR Aid"},
+    {level: 7 , stat1: 16.5, stat2: 16.5, statName: "AIR Aid"},
+    {level: 8 , stat1: 18, stat2: 18, statName: "AIR Aid"},
+    {level: 9 , stat1: 19.5, stat2: 19.5, statName: "AIR Aid"},
+    {level: 10 , stat1: 21, stat2: 21, statName: "AIR Aid"},
+    {level: 11 , stat1: 23, stat2: 23, statName: "AIR Aid"},
+    {level: 12 , stat1: 25, stat2: 25, statName: "AIR Aid"},
+    {level: 13 , stat1: 25.5, stat2: 25.5, statName: "AIR Aid"},
+    {level: 14 , stat1: 26, stat2: 26, statName: "AIR Aid"},
+    {level: 15 , stat1: 27, stat2: 27, statName: "AIR Aid"},
+]
