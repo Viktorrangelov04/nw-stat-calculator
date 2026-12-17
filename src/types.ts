@@ -7,10 +7,8 @@ interface Arcanum{
 interface Bloodlines{
     dust: number;
     boil: number;
-    tenseigan: number;
-    jogan: number;
-    cloningEye: number;
-    whiteEye: number;
+    defBL: number;
+    speedBL: number;
     blaze: number;
 }
 
