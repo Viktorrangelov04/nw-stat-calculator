@@ -1,4 +1,4 @@
-export type RankLevelStats = {
+export type WingStats = {
     Rank: number;
     level: number;
     FCA: number;
@@ -7,7 +7,7 @@ export type RankLevelStats = {
     EXP: number | null;
 };
 
-export const rankLevelStats: RankLevelStats[] = [
+export const wingData: WingStats[] = [
     { Rank: 1, level: 1, FCA: 2500, Power: 10000, AirDR: 0, EXP: 400 },
     { Rank: 1, level: 2, FCA: 2600, Power: 10400, AirDR: 0, EXP: 1200 },
     { Rank: 1, level: 3, FCA: 2700, Power: 10820, AirDR: 0, EXP: 2530 },
