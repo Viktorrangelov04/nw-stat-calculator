@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Base from "./components/Base";
+import Base from "./components/base/Base";
 import type { Account } from "./types";
 import { ModeToggle } from "./utils/themeToggle";
 
@@ -21,12 +21,23 @@ const DEFAULT_ACCOUNT = {
             speedBL: 0,
             blaze: 0,
         },
-        wingsRank: 1,
-        wingsLevel: 1,
-        airTitle: 0,
-        drTitle: 0,
-        airSR: false,
-        drSR: false,
+        wing: {
+          level: 1,
+          rank: 1,
+        },
+        titleId: 0,
+        SR:{
+          air: false,
+          dr: false,
+          aid: false,
+          hp: false,
+          speed: false,
+          phy_atk: false,
+          phy_def: false,
+          str_atk: false,
+          str_def: false,
+
+        }
     },
 };
 function App() {
