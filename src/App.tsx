@@ -8,8 +8,13 @@ const DEFAULT_ACCOUNT = {
   base:{
     chakraPractice: 0,
     ninjaRank: "Anbu Devil",
-    arcanum: 0,
-    wings: 0,
+    arcanum: {
+      transiton: "Normal",
+      position: "1",
+      level: 1,
+    },
+    wingsRank: 1,
+    wingsLevel: 1,
     airTitle: 0,
     drTitle: 0,
     airSR: false,

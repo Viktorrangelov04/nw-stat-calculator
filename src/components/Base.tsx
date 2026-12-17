@@ -12,17 +12,25 @@ import { ninjaRanks } from "@/data/NinjaRanks";
 import { useMemo } from "react";
 import { Label } from "./ui/label";
 import { rankLevelStats } from "@/data/rankLevelStats";
+import { arcanumData } from "@/data/arcanumData-2";
 
 interface BaseProps {
     data: BaseLevels;
     setAccount: React.Dispatch<React.SetStateAction<Account>>;
 }
 export default function Base({ data, setAccount }: BaseProps) {
-    const updateField = (field: keyof BaseLevels, value: any) => {
-        setAccount((prev) => ({
-            ...prev,
-            base: { ...prev.base, [field]: value },
-        }));
+    const updateField = (path: string[], value: any) => {
+        setAccount((prev) => {
+            const updated = structuredClone(prev);
+            let current: any = updated;
+
+            for (let i = 0; i < path.length - 1; i++) {
+                current = current[path[i]];
+            }
+
+            current[path[path.length - 1]] = value;
+            return updated;
+        });
     };
 
     const rankValue = useMemo(() => {
@@ -31,11 +39,27 @@ export default function Base({ data, setAccount }: BaseProps) {
         return rank?.value ?? 0;
     }, [data.ninjaRank]);
 
+    const wingValue = useMemo(() => {
+        return rankLevelStats.find(
+            (item) =>
+                item.Rank === data.wingsRank && item.level === data.wingsLevel
+        );
+    }, [data.wingsRank, data.wingsLevel]);
 
-    const wingValue = useMemo(()=>{
-        return rankLevelStats.find((item)=>item.Rank === data.wingsRank && item.level ===data.wingsLevel)
-    }, [data.wingsRank, data.wingsLevel])
+    const arcanumValue = useMemo(() => {
+        return arcanumData.find(
+            (item) =>
+                item.transition === data.arcanum.transition &&
+                item.position === data.arcanum.position &&
+                item.level === data.arcanum.level
+        );
+    }, [data.arcanum.transition, data.arcanum.position, data.arcanum.level]);
 
+    const transitions = [
+        ...new Set(arcanumData.map((item) => item.transition)),
+    ];
+    const positions = [...new Set(arcanumData.map((item) => item.position))];
+    const levels = [...new Set(arcanumData.map((item) => item.level))];
 
     return (
         <div className="space-y-4">
@@ -44,7 +68,7 @@ export default function Base({ data, setAccount }: BaseProps) {
                 <StatInput
                     label={"Chakra Practice"}
                     value={data.chakraPractice ?? 0}
-                    onChange={(v) => updateField("chakraPractice", v)}
+                    onChange={(v) => updateField(["base", "chakraPractice"], v)}
                     max={100}
                     min={0}
                     unit=""
@@ -57,7 +81,7 @@ export default function Base({ data, setAccount }: BaseProps) {
             <div className="flex gap-2 items-end ">
                 <Select
                     value={data.ninjaRank ?? ""}
-                    onValueChange={(v) => updateField("ninjaRank", v)}
+                    onValueChange={(v) => updateField(["base", "ninjaRank"], v)}
                 >
                     <SelectTrigger className="min-w-1/4">
                         <SelectValue placeholder="Select Ninja Rank" />
@@ -81,7 +105,9 @@ export default function Base({ data, setAccount }: BaseProps) {
                 Rank
                 <Select
                     value={String(data.wingsRank ?? "")}
-                    onValueChange={(v) => updateField("wingsRank", Number(v))}
+                    onValueChange={(v) =>
+                        updateField(["base", "wingsRank"], Number(v))
+                    }
                 >
                     <SelectTrigger>
                         <SelectValue placeholder="Rank" />
@@ -97,10 +123,12 @@ export default function Base({ data, setAccount }: BaseProps) {
                         )}
                     </SelectContent>
                 </Select>
-                Stars 
+                Stars
                 <Select
                     value={String(data.wingsLevel ?? "")}
-                    onValueChange={(v) => updateField("wingsLevel", Number(v))}
+                    onValueChange={(v) =>
+                        updateField(["base", "wingsLevel"], Number(v))
+                    }
                 >
                     <SelectTrigger>
                         <SelectValue placeholder="Level" />
@@ -116,10 +144,77 @@ export default function Base({ data, setAccount }: BaseProps) {
                         )}
                     </SelectContent>
                 </Select>
-                
-                <span>Force, Chakra, Agi:{wingValue.FCA} | Power: {wingValue.Power} | AIR DR: {wingValue.AirDR}</span>
+                <span>
+                    Force, Chakra, Agi:{wingValue.FCA} | Power:
+                    {wingValue.Power} | AIR DR: {wingValue.AirDR}
+                </span>
             </div>
-            
+            <Label className="text-sm font-semibold pl-1">
+                Six Paths Arcanum
+            </Label>
+            <div className="flex gap-2  items-center">
+                Type
+                <Select
+                    value={data.arcanum.transition ?? ""}
+                    onValueChange={(v) =>
+                        updateField(["base", "arcanum", "transition"], v)
+                    }
+                >
+                    <SelectTrigger>
+                        <SelectValue placeholder="Normal" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {transitions.map((transition) => (
+                            <SelectItem key={transition} value={transition}>
+                                {transition}
+                            </SelectItem>
+                        ))}
+                        <SelectItem></SelectItem>
+                    </SelectContent>
+                </Select>
+                <Select
+                    value={data.arcanum.position ?? ""}
+                    onValueChange={(v) =>
+                        updateField(["base", "arcanum", "position"], v)
+                    }
+                >
+                    <SelectTrigger>
+                        <SelectValue placeholder="Tail count" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {positions.map((position) => (
+                            <SelectItem key={position} value={position}>
+                                {position}
+                            </SelectItem>
+                        ))}
+                        <SelectItem></SelectItem>
+                    </SelectContent>
+                </Select>
+                <Select
+                    value={data.arcanum.level ?? 1}
+                    onValueChange={(v) =>
+                        updateField(["base", "arcanum", "level"], v)
+                    }
+                >
+                    <SelectTrigger>
+                        <SelectValue placeholder="Level" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {levels.map((level) => (
+                            <SelectItem key={level} value={level}>
+                                {level}
+                            </SelectItem>
+                        ))}
+                        <SelectItem></SelectItem>
+                    </SelectContent>
+                </Select>
+                <span>
+                    Force, Chakra, Agi: {arcanumValue.agility} | DR:{" "}
+                    {arcanumValue.dr.toFixed()}% | AIR:{" "}
+                    {arcanumValue.air.toFixed()}% | Punch, Aid:{" "}
+                    {arcanumValue.punch.toFixed()}%{" "}
+                </span>
+            </div>
         </div>
     );
 }
