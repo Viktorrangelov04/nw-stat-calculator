@@ -36,8 +36,9 @@ const DEFAULT_ACCOUNT = {
           phy_def: false,
           str_atk: false,
           str_def: false,
-
-        }
+        },
+        badges: [],
+        halos: [],
     },
 };
 function App() {

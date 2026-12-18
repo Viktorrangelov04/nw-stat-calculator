@@ -6,6 +6,8 @@ import Wings from "./Wings";
 import ChakraPractice from "./ChakraPractice";
 import Titles from "./Titles";
 import NinjaRank from "./NinjaRank";
+import ClanBadges from "./ClanBadges";
+import { ClanBadgeData, HaloData } from "@/data/ClanBadgeData";
 
 interface BaseProps {
     data: BaseLevels;
@@ -26,22 +28,56 @@ export default function Base({ data, setAccount }: BaseProps) {
         });
     };
 
+    const updateItems = (
+        field: "badges" | "halos",
+        id: number,
+        checked: boolean
+    ) => {
+        setAccount((prev) => ({
+            ...prev,
+            base: {
+                ...prev.base,
+                [field]: checked
+                    ? [...prev.base[field], id]
+                    : prev.base[field].filter((item) => item !== id),
+            },
+        }));
+    };
+
     return (
         <div className="space-y-4 py-16">
-            <ChakraPractice data={data.chakraPractice} updateField={updateField}/>
+            <ChakraPractice
+                data={data.chakraPractice}
+                updateField={updateField}
+            />
 
-            <NinjaRank data={data.ninjaRank} updateField={updateField}/>
+            <NinjaRank data={data.ninjaRank} updateField={updateField} />
 
-            <Wings data={data.wing} updateField={updateField}/>
-            
-            <Arcanum data={data.arcanum} updateField={updateField}/>
+            <Wings data={data.wing} updateField={updateField} />
 
-            <Bloodlines data={data.bloodline} updateField={updateField}/>
-            
-            <SaintsRoad data={data.SR} updateField={updateField}/>
+            <Arcanum data={data.arcanum} updateField={updateField} />
 
-            <Titles data={data.titleId} updateField={updateField}/>
-            
+            <Bloodlines data={data.bloodline} updateField={updateField} />
+
+            <SaintsRoad data={data.SR} updateField={updateField} />
+
+            <Titles data={data.titleId} updateField={updateField} />
+
+            <ClanBadges
+                data={data}
+                label="Clan Badges"
+                items={ClanBadgeData}
+                field="badges"
+                updateItems={updateItems}
+            />
+
+            <ClanBadges
+                data={data}
+                label="Halos"
+                items={HaloData}
+                field="halos"
+                updateItems={updateItems}
+            />
         </div>
     );
 }

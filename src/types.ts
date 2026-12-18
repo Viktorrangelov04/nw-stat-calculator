@@ -4,6 +4,19 @@ export interface Arcanum{
     level: number;
 }
 
+// interface ClanBadgeStats{
+//     id: number;
+//     name: string;
+//     air?: number;
+//     dr?: number;
+//     source?: string;
+//     ccr?: number;
+//     cci?: number;
+//     dodge?: number;
+//     punch?: number;
+//     block? : number;
+// }
+
 export interface Title{
     id: number;
     air?: number;
@@ -77,7 +90,9 @@ export interface BaseLevels{
     titleId: number;
     SR: SaintsRoad;
     bloodline: Bloodlines;
-    petSkills: PetSkills
+    petSkills: PetSkills;
+    badges: number[];
+    halos: number[];
 }
 
 export interface VgLevels{
